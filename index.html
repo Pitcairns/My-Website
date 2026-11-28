@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+<title>Efe Mert Kocak – Informatik &amp; Intelligent Networked Systems</title>
+<style>
+:root{--bg:#0a0a14;--surface:rgba(16,14,34,.78);--text:#d6f6ff;--muted:#8fa3c4;--pink:#ff2a6d;--cyan:#05d9e8;--yellow:#f9f002;--purple:#7b2ff7;--border:rgba(5,217,232,.35);
+--head:"Orbitron","Segoe UI",system-ui,sans-serif;--mono:"Share Tech Mono",ui-monospace,Menlo,Consolas,monospace;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at 50% -10%,#2a0f4a 0,#0a0a14 60%);min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.45;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.32}
+a{color:var(--cyan);text-decoration:none}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,10,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--pink);box-shadow:0 0 18px rgba(255,42,109,.35)}
+.nav{max-width:960px;margin:auto;padding:12px 20px;display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap}
+.nav b{margin-right:auto;font-family:var(--head);color:var(--pink);text-shadow:0 0 10px var(--pink);letter-spacing:2px}
+.nav a{color:var(--muted);font:13px var(--mono);text-transform:uppercase;letter-spacing:1px;transition:.2s}
+.nav a:hover{color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+main{max-width:960px;margin:auto;padding:0 20px;position:relative;z-index:1}
+.hero{padding:72px 0 48px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
+.avatar{position:relative;width:150px;height:150px;border-radius:50%}
+.avatar::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--pink),var(--cyan),var(--yellow),var(--purple),var(--pink));animation:spin 5s linear infinite;filter:drop-shadow(0 0 10px var(--pink))}
+.avatar img{position:relative;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid var(--bg);filter:contrast(1.08) saturate(1.15)}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font:800 clamp(26px,5.2vw,46px)/1.15 var(--head);margin:0 0 12px;letter-spacing:1px}
+.glitch{position:relative;display:inline-block;color:var(--cyan);text-shadow:0 0 14px rgba(5,217,232,.7)}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;clip-path:inset(0 0 100% 0)}
+.glitch::before{color:var(--pink);transform:translateX(3px);animation:g1 3.2s infinite steps(1)}
+.glitch::after{color:var(--yellow);transform:translateX(-3px);animation:g2 2.6s infinite steps(1)}
+@keyframes g1{0%,88%,100%{clip-path:inset(0 0 100% 0)}90%{clip-path:inset(10% 0 55% 0)}94%{clip-path:inset(55% 0 15% 0)}97%{clip-path:inset(30% 0 40% 0)}}
+@keyframes g2{0%,80%,100%{clip-path:inset(0 0 100% 0)}82%{clip-path:inset(60% 0 10% 0)}86%{clip-path:inset(5% 0 70% 0)}90%{clip-path:inset(40% 0 30% 0)}}
+.lead{color:var(--muted);font-size:17px;margin:0 0 10px;max-width:560px}
+.ticker{font:16px var(--mono);color:var(--yellow);margin:0 0 22px;min-height:26px;text-shadow:0 0 8px rgba(249,240,2,.5)}
+.ticker i{display:inline-block;width:9px;height:17px;background:var(--yellow);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btn{display:inline-block;padding:10px 22px;font:600 13px var(--head);letter-spacing:1px;text-transform:uppercase;margin:0 12px 10px 0;border:1px solid var(--pink);color:var(--pink);border-radius:4px;transition:.25s}
+.btn:hover{background:var(--pink);color:#0a0a14;box-shadow:0 0 22px var(--pink)}
+.btn.p{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 12px rgba(5,217,232,.4),inset 0 0 12px rgba(5,217,232,.15)}
+.btn.p:hover{background:var(--cyan);color:#0a0a14;box-shadow:0 0 26px var(--cyan)}
+section{padding:40px 0}
+h2{font:700 24px var(--head);margin:0 0 24px;color:var(--text);letter-spacing:1px}
+h2::before{content:"// ";color:var(--pink);text-shadow:0 0 10px var(--pink)}
+h2::after{content:"";display:block;width:60px;height:3px;margin-top:8px;background:linear-gradient(90deg,var(--pink),var(--cyan));box-shadow:0 0 10px var(--pink)}
+.card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--pink);border-radius:6px;padding:20px 22px;margin-bottom:16px;backdrop-filter:blur(4px);transition:.3s}
+.card:hover{transform:translateY(-3px);border-color:var(--cyan);border-left-color:var(--pink);box-shadow:0 0 24px rgba(5,217,232,.25),0 0 2px var(--pink)}
+.card h3{margin:0 0 2px;font:600 17px var(--head);color:var(--cyan)}
+.meta{color:var(--muted);font:14px var(--mono);margin-bottom:8px}
+.card ul{margin:8px 0 0;padding-left:20px}
+.card li::marker{color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.grid .card{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1px solid var(--purple);background:rgba(123,47,247,.12);border-radius:4px;padding:4px 12px;font:14px var(--mono);color:var(--text);transition:.2s}
+.tag:hover{border-color:var(--yellow);color:var(--yellow);box-shadow:0 0 12px rgba(249,240,2,.4);transform:translateY(-2px)}
+.badge{display:inline-block;background:var(--pink);color:#0a0a14;font:700 14px var(--mono);border-radius:3px;padding:2px 10px;box-shadow:0 0 14px var(--pink);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 4px var(--pink)}}
+.lang{display:flex;justify-content:space-between;border-bottom:1px dashed var(--border);padding:8px 0;font-family:var(--mono)}
+.lang:last-child{border:0}
+.sw{display:flex;gap:4px;margin-left:6px}
+.sw button{font:12px var(--mono);padding:3px 9px;border-radius:3px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer}
+.sw button[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#0a0a14;box-shadow:0 0 10px var(--cyan)}
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);font:13px var(--mono);padding:36px 20px}
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+html.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js .rv{opacity:1;transform:none}}
+@media(max-width:600px){.hero{grid-template-columns:1fr;padding-top:48px}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<nav><div class="nav"><b>EMK</b><a href="#ueber">Über mich</a><a href="#bildung">Bildung</a><a href="#erfahrung">Erfahrung</a><a href="#projekte">Projekte</a><a href="#skills">Kompetenzen</a><a href="#kontakt">Kontakt</a><span class="sw"><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="tr">TR</button></span></div></nav>
+<main>
+<header class="hero">
+<div class="avatar"><img src="data:image/jpeg;base64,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" alt="Efe Mert Kocak"></div>
+<div>
+<h1>Hallo, ich bin <span class="glitch" data-text="Efe Mert Kocak">Efe Mert Kocak</span></h1>
+<p class="lead">Master-Student in Intelligent Networked Systems an der Universität Duisburg-Essen – auf der Suche nach einer Werkstudententätigkeit im IT-Bereich.</p>
+<p class="ticker">&gt; <span id="tk"></span><i></i></p>
+<a class="btn p" href="#projekte">Projekte ansehen</a><a class="btn" href="#kontakt">Kontakt</a>
+</div>
+</header>
+
+<section id="ueber"><h2>Über mich</h2>
+<div class="card">Ich habe einen Bachelorabschluss in Computer- und Softwaretechnik und studiere derzeit Intelligent Networked Systems im Master. Erste praktische Erfahrungen habe ich durch Praktika in IT-Administration und Webentwicklung gesammelt. Ich arbeite sorgfältig, lerne gerne Neues und freue mich auf die Zusammenarbeit im Team.</div></section>
+
+<section id="bildung"><h2>Bildung</h2>
+<div class="card"><h3>M.Sc. Intelligent Networked Systems</h3><div class="meta">Universität Duisburg-Essen · seit Oktober 2026 · EQR 7</div></div>
+<div class="card"><h3>B.Sc. Computer- und Softwaretechnik</h3><div class="meta">Toros Universität, Mersin · 2017 – 2022 · EQR 6</div></div>
+<div class="card"><h3>Erasmus+ Auslandssemester Informatik</h3><div class="meta">WSEI Krakau, Polen · 09/2019 – 02/2020</div></div>
+</section>
+
+<section id="erfahrung"><h2>Berufserfahrung</h2>
+<div class="card"><h3>Praktikant – Webentwicklung · Arnios</h3><div class="meta">März – Juni 2022 · Mersin</div>
+<ul><li>Entwicklung von Webseiten mit Sails.js und AdminBro</li><li>Mitarbeit an Frontend- und Backend-Aufgaben</li><li>Mitwirkung an der Optimierung von UI/UX</li><li>Teamarbeit zur Entwicklung technischer Lösungen</li></ul></div>
+<div class="card"><h3>Praktikant – IT &amp; Netzwerkadministration · Toros Universität</h3><div class="meta">August – September 2021 · Mersin</div>
+<ul><li>Unterstützung des IT-Betriebs der gesamten Universität</li><li>Installation von Hardware und regelmäßige Wartung der IT-Systeme</li><li>Hilfe bei der Netzwerkverwaltung und Fehlerbehebung</li><li>Beratung von Studierenden und Mitarbeitenden bei technischen Problemen</li></ul></div>
+</section>
+
+<section id="projekte"><h2>Projekte</h2>
+<div class="grid">
+<div class="card"><h3>Brustkrebs-Klassifizierung</h3><div class="meta">Python · Machine Learning</div>
+<p><span class="badge">99,41 % Genauigkeit</span></p>
+<p>ML-Modell zur Klassifizierung von Tumoren (bösartig/gutartig) auf Basis des Wisconsin-Datensatzes – mit Datenvorverarbeitung, Feature Scaling, PCA und einem KNN-Modell, optimiert per 10-facher Kreuzvalidierung.</p>
+<div class="tags"><span class="tag">Scikit-learn</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div></div>
+<div class="card"><h3>3D-Zombie-Survival-Spiel</h3><div class="meta">Unity · C#</div>
+<p>Konzeption und Entwicklung eines vollständigen 3D-Survival-Spiels mit KI-Pathfinding für Gegner, Waffensystemen, Zufalls-Spawner-Logik, Gesundheitssystem und Charaktersteuerung.</p>
+<div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Game AI</span></div></div>
+</div></section>
+
+<section id="skills"><h2>Kompetenzen</h2>
+<div class="card"><div class="tags">
+<span class="tag">Python</span><span class="tag">C#</span><span class="tag">C++</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">SQL / MySQL</span><span class="tag">Git</span><span class="tag">Unity</span><span class="tag">Unreal Engine</span><span class="tag">Netzwerkadministration</span><span class="tag">Hardware-Installation</span><span class="tag">Linux (Grundkenntnisse)</span><span class="tag">MS Office 365 / Excel</span></div></div>
+<div class="card"><h3>Sprachen</h3>
+<div class="lang"><span>Türkisch</span><span>Muttersprache</span></div>
+<div class="lang"><span>Englisch</span><span>C1</span></div>
+<div class="lang"><span>Deutsch</span><span>B1</span></div></div>
+</section>
+
+<section id="kontakt"><h2>Kontakt</h2>
+<div class="card"><p style="margin-top:0">Du hast eine Werkstudentenstelle im IT-Bereich oder ein spannendes Projekt? Schreib mir gerne!</p>
+<a class="btn p" href="mailto:efemertk789@gmail.com">efemertk789@gmail.com</a></div></section>
+</main>
+<footer>© 2026 Efe Mert Kocak · Duisburg</footer>
+<script>
+(function(){
+var T={
+"Über mich":["About me","Hakkımda"],
+"Bildung":["Education","Eğitim"],
+"Erfahrung":["Experience","Deneyim"],
+"Projekte":["Projects","Projeler"],
+"Kompetenzen":["Skills","Yetenekler"],
+"Kontakt":["Contact","İletişim"],
+"Hallo, ich bin":["Hi, I’m","Merhaba, ben"],
+"Master-Student in Intelligent Networked Systems an der Universität Duisburg-Essen – auf der Suche nach einer Werkstudententätigkeit im IT-Bereich.":["Master’s student in Intelligent Networked Systems at the University of Duisburg-Essen – looking for a working student position in IT.","Duisburg-Essen Üniversitesi’nde Intelligent Networked Systems yüksek lisans öğrencisiyim – BT alanında werkstudent (öğrenci çalışan) pozisyonu arıyorum."],
+"Projekte ansehen":["View projects","Projeleri gör"],
+"Berufserfahrung":["Work experience","İş deneyimi"],
+"Ich habe einen Bachelorabschluss in Computer- und Softwaretechnik und studiere derzeit Intelligent Networked Systems im Master. Erste praktische Erfahrungen habe ich durch Praktika in IT-Administration und Webentwicklung gesammelt. Ich arbeite sorgfältig, lerne gerne Neues und freue mich auf die Zusammenarbeit im Team.":["I hold a bachelor’s degree in computer and software engineering and am currently studying Intelligent Networked Systems for my master’s. I gained first practical experience through internships in IT administration and web development. I work carefully, enjoy learning new things and look forward to working in a team.","Bilgisayar ve yazılım mühendisliği lisansım var ve şu anda Intelligent Networked Systems yüksek lisansı yapıyorum. BT yönetimi ve web geliştirme stajlarıyla ilk pratik deneyimlerimi edindim. Özenli çalışırım, yeni şeyler öğrenmeyi severim ve ekip çalışmasını dört gözle bekliyorum."],
+"Universität Duisburg-Essen · seit Oktober 2026 · EQR 7":["University of Duisburg-Essen · since October 2026 · EQF 7","Duisburg-Essen Üniversitesi · Ekim 2026’dan beri · EQF 7"],
+"B.Sc. Computer- und Softwaretechnik":["B.Sc. Computer and Software Engineering","B.Sc. Bilgisayar ve Yazılım Mühendisliği"],
+"Toros Universität, Mersin · 2017 – 2022 · EQR 6":["Toros University, Mersin · 2017 – 2022 · EQF 6","Toros Üniversitesi, Mersin · 2017 – 2022 · EQF 6"],
+"Erasmus+ Auslandssemester Informatik":["Erasmus+ semester abroad, Computer Science","Erasmus+ yurt dışı dönemi, Bilgisayar Bilimleri"],
+"WSEI Krakau, Polen · 09/2019 – 02/2020":["WSEI Kraków, Poland · 09/2019 – 02/2020","WSEI Krakow, Polonya · 09/2019 – 02/2020"],
+"Praktikant – Webentwicklung · Arnios":["Intern – Web Development · Arnios","Stajyer – Web Geliştirme · Arnios"],
+"März – Juni 2022 · Mersin":["March – June 2022 · Mersin","Mart – Haziran 2022 · Mersin"],
+"Entwicklung von Webseiten mit Sails.js und AdminBro":["Built websites with Sails.js and AdminBro","Sails.js ve AdminBro ile web siteleri geliştirdim"],
+"Mitarbeit an Frontend- und Backend-Aufgaben":["Contributed to frontend and backend tasks","Frontend ve backend görevlerinde yer aldım"],
+"Mitwirkung an der Optimierung von UI/UX":["Helped improve UI/UX","UI/UX iyileştirmesine katkıda bulundum"],
+"Teamarbeit zur Entwicklung technischer Lösungen":["Teamwork to find technical solutions","Teknik çözümler için ekip çalışması yaptım"],
+"Praktikant – IT & Netzwerkadministration · Toros Universität":["Intern – IT & Network Administration · Toros University","Stajyer – BT ve Ağ Yönetimi · Toros Üniversitesi"],
+"August – September 2021 · Mersin":["August – September 2021 · Mersin","Ağustos – Eylül 2021 · Mersin"],
+"Unterstützung des IT-Betriebs der gesamten Universität":["Supported IT operations of the entire university","Üniversitenin tüm BT operasyonlarını destekledim"],
+"Installation von Hardware und regelmäßige Wartung der IT-Systeme":["Installed hardware and regularly maintained IT systems","Donanım kurulumu yaptım, BT sistemlerinin düzenli bakımını üstlendim"],
+"Hilfe bei der Netzwerkverwaltung und Fehlerbehebung":["Assisted with network management and troubleshooting","Ağ yönetimi ve sorun gidermede yardımcı oldum"],
+"Beratung von Studierenden und Mitarbeitenden bei technischen Problemen":["Advised students and staff on technical issues","Öğrencilere ve çalışanlara teknik konularda destek verdim"],
+"Brustkrebs-Klassifizierung":["Breast Cancer Classification","Göğüs Kanseri Sınıflandırması"],
+"99,41 % Genauigkeit":["99.41% accuracy","%99,41 doğruluk"],
+"ML-Modell zur Klassifizierung von Tumoren (bösartig/gutartig) auf Basis des Wisconsin-Datensatzes – mit Datenvorverarbeitung, Feature Scaling, PCA und einem KNN-Modell, optimiert per 10-facher Kreuzvalidierung.":["ML model classifying tumors (malignant/benign) on the Wisconsin dataset – with data preprocessing, feature scaling, PCA and a KNN model tuned via 10-fold cross-validation.","Wisconsin veri setiyle tümörleri (kötü huylu/iyi huylu) sınıflandıran ML modeli – veri ön işleme, özellik ölçekleme, PCA ve 10 katlı çapraz doğrulamayla optimize edilmiş KNN modeli."],
+"3D-Zombie-Survival-Spiel":["3D Zombie Survival Game","3D Zombi Hayatta Kalma Oyunu"],
+"Konzeption und Entwicklung eines vollständigen 3D-Survival-Spiels mit KI-Pathfinding für Gegner, Waffensystemen, Zufalls-Spawner-Logik, Gesundheitssystem und Charaktersteuerung.":["Designed and built a complete 3D survival game with AI pathfinding for enemies, weapon systems, random spawner logic, a health system and character controls.","Düşmanlar için yapay zekâ yol bulma, silah sistemleri, rastgele spawn mantığı, sağlık sistemi ve karakter kontrolü içeren eksiksiz bir 3D hayatta kalma oyunu tasarlayıp geliştirdim."],
+"Netzwerkadministration":["Network administration","Ağ yönetimi"],
+"Hardware-Installation":["Hardware installation","Donanım kurulumu"],
+"Linux (Grundkenntnisse)":["Linux (basics)","Linux (temel)"],
+"Sprachen":["Languages","Diller"],
+"Türkisch":["Turkish","Türkçe"],
+"Englisch":["English","İngilizce"],
+"Deutsch":["German","Almanca"],
+"Muttersprache":["Native","Ana dil"],
+"Du hast eine Werkstudentenstelle im IT-Bereich oder ein spannendes Projekt? Schreib mir gerne!":["Have a working student position in IT or an exciting project? Get in touch!","BT alanında bir werkstudent pozisyonun ya da ilginç bir projen mi var? Bana yaz!"]
+};
+var nodes=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){var k=n.nodeValue.trim();if(T[k])nodes.push([n,n.nodeValue,k]);}
+var btns=document.querySelectorAll(".sw button");
+function set(l){
+var i={de:-1,en:0,tr:1}[l];
+nodes.forEach(function(x){x[0].nodeValue=i<0?x[1]:x[1].replace(x[2],function(){return T[x[2]][i];});});
+document.documentElement.lang=l;
+btns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l?"true":"false");});
+try{localStorage.setItem("lang",l);}catch(e){}
+}
+btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.l);});});
+var s="de";try{s=localStorage.getItem("lang")||"de";}catch(e){}
+set(s);
+})();
+</script>
+<script>
+(function(){
+var rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.add("js");
+var els=document.querySelectorAll(".card,h2");
+els.forEach(function(e){e.classList.add("rv");});
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}});},{threshold:.12});els.forEach(function(e){io.observe(e);});}else{els.forEach(function(e){e.classList.add("in");});}
+var W=["Machine Learning","Network Systems","Python & C#","Game Development","Web Development"],tk=document.getElementById("tk"),wi=0,ci=0,del=false;
+function type(){var w=W[wi];ci+=del?-1:1;tk.textContent=w.slice(0,ci);var t=del?35:80;if(!del&&ci===w.length){del=true;t=1400;}else if(del&&ci===0){del=false;wi=(wi+1)%W.length;t=300;}setTimeout(type,t);}
+if(rm){tk.textContent=W.join(" · ");}else{type();}
+var c=document.getElementById("bg"),x=c.getContext("2d"),fs=16,cols,drops;
+function size(){c.width=innerWidth;c.height=innerHeight;cols=Math.floor(c.width/fs);drops=[];for(var i=0;i<cols;i++)drops[i]=Math.random()*c.height/fs;}
+size();addEventListener("resize",size);
+var ch="01<>/{}[]#$%&*+=ABCDEF".split("");
+function draw(){x.fillStyle="rgba(10,10,20,.12)";x.fillRect(0,0,c.width,c.height);x.font=fs+"px monospace";
+for(var i=0;i<cols;i++){x.fillStyle=Math.random()<.06?"#ff2a6d":"#05d9e8";x.fillText(ch[Math.floor(Math.random()*ch.length)],i*fs,drops[i]*fs);
+if(drops[i]*fs>c.height&&Math.random()>.975)drops[i]=0;drops[i]++;}}
+if(!rm){setInterval(draw,70);}
+})();
+</script>
+</body>
+</html>
