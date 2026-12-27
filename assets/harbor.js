@@ -13,9 +13,9 @@ export const DOOR = 2.15, END = 2.6;             // seconds: page starts to open
 
 const CARGO = {
   knn:      { color: '#c93a27', title: 'TUMOR KNN', sub: 'PYTHON  /  SCIKIT-LEARN', at: [-3.35, H, 0] },
-  zombie:   { color: '#22835b', title: 'ZOMBIE SURVIVAL', sub: 'UNITY  /  C#', at: [3.35, H, 0] },
+  devlet:   { color: '#147a78', title: 'DEVLET-İ ALİYYE', sub: 'JAVASCRIPT  /  THREE.JS', at: [3.35, H, 0] },
   republic: { color: '#1f6cab', title: 'POLITICAL REPUBLIC', sub: 'THREE.JS', at: [0, H * 2, -1.5] },
-  disaster: { color: '#dfe5e3', title: 'DISASTER CONTRACTOR', sub: 'UNREAL ENGINE 5', ship: 0, ink: '#12313b' },
+  check:    { color: '#dfe5e3', title: 'ARBEITSPLATZ-CHECK', sub: 'C#  /  WINDOWS', ship: 0, ink: '#12313b' },
 };
 
 function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
@@ -111,7 +111,7 @@ const waterShader = {
 };
 
 export async function createHarbour(canvas, tagBox, onPick) {
-  await document.fonts.load('850 100px "Sofia XC"');
+  await document.fonts.load('850 100px "Sofia XC"', 'Aİ');
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0, 0);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
@@ -197,14 +197,14 @@ export async function createHarbour(canvas, tagBox, onPick) {
     const m = container(def); m.userData.id = id; boxesById[id] = m;
     if (def.at) { m.home = new T.Vector3(def.at[0], def.at[1] + H / 2 + .02, def.at[2]); m.position.copy(m.home); scene.add(m); }
   }
-  // the barge that brings the unfinished ones
+  // the barge with the fourth container
   const barge = new T.Group();
   const hull = new T.Shape(); hull.moveTo(-9, 1.05); hull.lineTo(-8.2, -.5); hull.lineTo(9.6, -.5); hull.lineTo(11.4, 1.25); hull.lineTo(9.4, 1.05); hull.closePath();
   const hullMesh = new T.Mesh(new T.ExtrudeGeometry(hull, { depth: 2.5, bevelEnabled: false }), new T.MeshLambertMaterial({ color: '#15323c' }));
   hullMesh.position.z = -1.25; hullMesh.castShadow = hullMesh.receiveShadow = true;
   barge.add(hullMesh, boxes([[17.6, .12, 2.52, .1, .98, 0, '#d3dcd9'], [2, 1.5, 1.9, -7.6, 1.75, 0, '#dfe7e4'], [2.3, .12, 2.1, -7.6, 2.55, 0, '#d0402c'], [.07, .7, .07, -8.3, 2.9, 0, '#dfe7e4']], matte));
   barge.add(boxes([[2.05, .46, 1.95, -7.6, 2, 0]], new T.MeshBasicMaterial({ color: '#ffd58a' }), false), boxes([-.62, 0, .62].map(x => [.08, .5, 2, -7.6 + x, 2, 0, '#15323c']), matte, false));
-  boxesById.disaster.position.set(CARGO.disaster.ship + .6, 1.04 + H / 2 - .12, 0); barge.add(boxesById.disaster);
+  boxesById.check.position.set(CARGO.check.ship + .6, 1.04 + H / 2 - .12, 0); barge.add(boxesById.check);
   scene.add(barge);
 
   // water
@@ -216,7 +216,7 @@ export async function createHarbour(canvas, tagBox, onPick) {
   let t = 0, dir = 0, lead = null, from = 0, tx = 2, tz = 0, hoverId = null, raf = 0, last = 0, time = 0, doorDone = null;
   let wide = true, aim = new T.Vector2(), look = new T.Vector2(), arrive = 0;
   const base = new T.Vector3(), target = new T.Vector3(), v = new T.Vector3(), endPos = new T.Vector3(), endLook = new T.Vector3();
-  const lifts = { knn: 0, zombie: 0, republic: 0 };
+  const lifts = { knn: 0, devlet: 0, republic: 0 };
   const tags = [...tagBox.querySelectorAll('[data-tag]')];
 
   function size() {
@@ -287,10 +287,10 @@ export async function createHarbour(canvas, tagBox, onPick) {
     }
   }
 
-  function doorRect() {                          // where the open door is on screen, for the page's clip-path
-    const w = innerWidth, r = canvas.getBoundingClientRect(), m = boxesById[lead]; let a = 1e9, b = 1e9, c2 = -1e9, d = -1e9;
-    for (const zz of [-1, 1]) for (const yy of [-1, 1]) {
-      m.localToWorld(v.set(L / 2, yy * H / 2, zz * W / 2)).project(camera);
+  function doorRect(m = boxesById[lead], x0 = L / 2) {   // where the open door is on screen, for the page's clip-path
+    const w = innerWidth, r = canvas.getBoundingClientRect(); let a = 1e9, b = 1e9, c2 = -1e9, d = -1e9;
+    for (const xx of [x0, L / 2]) for (const zz of [-1, 1]) for (const yy of [-1, 1]) {
+      m.localToWorld(v.set(xx, yy * H / 2, zz * W / 2)).project(camera);
       const X = r.left + (v.x + 1) / 2 * r.width, Y = r.top + (1 - v.y) / 2 * r.height;
       a = Math.min(a, X); c2 = Math.max(c2, X); b = Math.min(b, Y); d = Math.max(d, Y);
     }
@@ -332,7 +332,9 @@ export async function createHarbour(canvas, tagBox, onPick) {
   canvas.addEventListener('click', e => { const id = pick(e); if (id) onPick(id); });
 
   const api = {
-    open(id, atDoor) { if (lead && lead !== id) return; lead = id; from = tx; dir = 1; doorDone = atDoor; hoverId = null; aim.set(0, 0); document.documentElement.classList.add('busy'); },
+    open(id, atDoor) { if (lead && lead !== id) return;
+      if (!boxesById[id].home) return atDoor(doorRect(boxesById[id], -L / 2));   // on the barge, out of the crane's reach
+      lead = id; from = tx; dir = 1; doorDone = atDoor; hoverId = null; aim.set(0, 0); document.documentElement.classList.add('busy'); },
     skip() { if (dir > 0) t = Math.max(t, DOOR); },
     close() { if (!lead) return; doorDone = null; dir = -2.4; },
     hover(id) { if (!lead) hoverId = id; },

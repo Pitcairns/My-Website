@@ -1,5 +1,6 @@
 /* Hafen. Night shift to morning: dusk sky, container colours, fog, crane yellow. One theme on purpose. */
 @font-face{font-family:"Sofia XC";src:url(fonts/sofia-sans-xc.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Sofia XC";src:url(fonts/sofia-sans-xc-ext.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:"Sofia";src:url(fonts/sofia-sans.woff2) format("woff2");font-weight:1 1000;font-display:swap}
 :root{color-scheme:dark;--night:#0b2733;--water:#081d26;--ink:#eef5f2;--fog:#dbe6e3;--dark:#0b2026;--crane:#ffc61a;
 --out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);--xc:"Sofia XC","Arial Narrow",sans-serif}
@@ -52,12 +53,8 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .intro{z-index:1;isolation:isolate;transition:opacity .2s,visibility .2s}
 .intro::before{content:"";position:absolute;inset:-70px -130px -40px -60vw;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#081d26 72%,#081d2600);mask:linear-gradient(#0000,#000 34%)}
 .tags button{position:absolute;left:0;top:0;pointer-events:auto;min-height:44px;padding:0;border:0;background:none;text-align:left}
-.tags button[data-open]::before,.tags b{display:block;padding:7px 14px;font-size:15px;line-height:20px;font-weight:700;background:var(--dark);color:var(--ink)}
-.tags button[data-open]{font-size:15px;font-weight:700;background:var(--dark);padding:0 16px}
-.tags button[data-open]::before{content:none}
+.tags button{font-size:15px;font-weight:700;background:var(--dark);color:var(--ink);padding:0 16px}
 .tags .hot{background:var(--crane)!important;color:var(--dark)}
-.tags span{display:none;position:absolute;right:0;bottom:46px;width:250px;padding:12px 14px;background:var(--fog);color:var(--dark);font-size:15px;line-height:1.4}
-.tags [aria-expanded=true]{z-index:2}.tags [aria-expanded=true] span{display:block}
 
 /* list view: no picture at all */
 [data-view=list] .still,[data-view=list] #scene{display:none}
@@ -74,8 +71,6 @@ background:repeating-linear-gradient(90deg,#0000 0 22px,#0000000d 22px 27px,#000
 .load strong{font:800 clamp(36px,5.2vw,78px)/.92 var(--xc);letter-spacing:-.01em;transition:translate .3s var(--out)}
 .load em{font-style:normal;font-weight:700}.load i{font-style:normal}
 .load button{transition:translate .3s var(--out)}
-.sea>div{min-height:clamp(112px,10vw,150px)}
-.load .sea strong{font-size:clamp(32px,4.2vw,60px)}
 
 /* route */
 .route{background:var(--fog);color:var(--dark);padding-block:clamp(64px,9vw,120px)}
@@ -129,6 +124,8 @@ dialog.shut{clip-path:var(--door,inset(20% 30%));transition:clip-path .28s var(-
 .game img{display:block;width:100%;height:auto}.shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
 .inside .btn{font-size:18px}
 
+dialog.light{color:var(--dark)}.light .parts li{border-color:#0b202640}.light :focus-visible{outline-color:var(--dark)}
+
 @media (hover:hover) and (pointer:fine){
 .bar a:hover,.bar button:hover{background-size:calc(100% - 20px) 3px}
 .btn:hover>span{translate:0 -8px}
@@ -144,7 +141,8 @@ dialog.shut{clip-path:var(--door,inset(20% 30%));transition:clip-path .28s var(-
 .still img{object-position:50% 50%}
 .still,#scene{mask:linear-gradient(#000 88%,#0000)}
 .intro{position:relative;left:auto;bottom:auto;margin:92vw 20px 0;width:auto}.intro::before{content:none}
-.tags [data-sea]{visibility:hidden}.tags [data-sea][aria-expanded=true]{visibility:inherit;transform:none!important;left:20px;top:auto;bottom:10vw}.tags [data-sea] b{display:none}.tags [data-sea] span{position:static}
+/* small scene: the containers are the targets, their tags would cover the names */
+.tags button:not(.hot):not(:focus-visible){opacity:0;pointer-events:none}
 .start{display:inline-block}.live .start,.no3d .start{display:none}
 .bar{padding-inline:16px}.bar a,.bar button{padding:0 8px;background-position:8px 78%}#view{display:none}
 .load>li>*{grid-template-columns:minmax(0,1fr);align-content:center;gap:12px;padding-block:28px}

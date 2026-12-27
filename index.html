@@ -45,8 +45,8 @@
   <div class="tags" id="tags">
     <button type="button" data-tag="republic" data-open="republic" class="hot" data-i="tagPlay">Spielen</button>
     <button type="button" data-tag="knn" data-open="knn" data-i="tagKnn">Ausprobieren</button>
-    <button type="button" data-tag="zombie" data-open="zombie" data-i="tagOpen">Öffnen</button>
-    <button type="button" data-tag="disaster" data-sea aria-expanded="false"><b data-i="tagSea">Noch auf See</b><span data-i="seaDisaster">Disaster Contractor: Wiederaufbau-Simulator in Unreal Engine 5, Ideenphase.</span></button>
+    <button type="button" data-tag="devlet" data-open="devlet" data-i="tagOpen">Öffnen</button>
+    <button type="button" data-tag="check" data-open="check" data-i="tagOpen">Öffnen</button>
   </div>
   <div class="intro">
     <p class="lead" data-i="lead">Ich studiere Intelligent Networked Systems in Duisburg und suche eine Werkstudentenstelle in der IT, bis zu 20 Stunden pro Woche.</p>
@@ -60,7 +60,7 @@
 
 <section class="fracht" id="fracht" aria-labelledby="h-fracht">
   <div class="wrap">
-    <h2 id="h-fracht" data-i="workTitle">Vier Container, drei davon schon entladen</h2>
+    <h2 id="h-fracht" data-i="workTitle">Vier Container, in jedem steckt ein Projekt</h2>
   </div>
   <ul class="load">
     <li style="--c:#1b5f97"><button type="button" data-open="republic">
@@ -71,14 +71,14 @@
       <strong data-i="knnTitle">Brustkrebs-Klassifizierung</strong>
       <span data-i="knnShort">Ein KNN-Modell, das Tumorbefunde als gutartig oder bösartig einordnet. 99,41&nbsp;% Genauigkeit.</span>
       <em>Python, Scikit-learn</em></button></li>
-    <li style="--c:#1d7350"><button type="button" data-open="zombie">
-      <strong data-i="zomTitle">3D-Zombie-Survival</strong>
-      <span data-i="zomShort">Mein Abschlussprojekt im Bachelor: ein vollständiges Survival-Spiel mit Gegner-KI.</span>
-      <em>Unity, C#</em></button></li>
-    <li class="sea" style="--c:#d5dcda;--t:#0b2026"><div>
-      <strong>Disaster Contractor</strong>
-      <span data-i="disShort">Ein Simulator, in dem du nach einer Katastrophe eine Stadt wieder aufbaust. Nächster Schritt: eine spielbare Demo.</span>
-      <em>Unreal Engine 5, <i data-i="idea">Ideenphase</i></em></div></li>
+    <li style="--c:#116b69"><button type="button" data-open="devlet">
+      <strong lang="tr">Devlet-i Aliyye</strong>
+      <span data-i="devShort">Ein interaktiver Geschichtsatlas mit 3D-Museum, vom Osmanischen Reich bis zur Republik.</span>
+      <em>JavaScript, three.js</em></button></li>
+    <li style="--c:#d5dcda;--t:#0b2026"><button type="button" data-open="check">
+      <strong>Arbeitsplatz-Check</strong>
+      <span data-i="chkShort">Ein Windows-Werkzeug für den IT-Support: PCs prüfen, Reparaturen erfassen, Geräte übergeben.</span>
+      <em>C#, PowerShell</em></button></li>
   </ul>
 </section>
 
@@ -188,21 +188,49 @@
   </div>
 </dialog>
 
-<dialog id="zombie" style="--c:#1d7350" aria-labelledby="t-zom">
+<dialog id="devlet" style="--c:#116b69" aria-labelledby="t-dev">
+  <button class="close" type="button" data-close><span data-i="close">Container schließen</span></button>
+  <div class="inside game">
+    <div class="say">
+      <h2 id="t-dev" lang="tr" tabindex="-1" autofocus>Devlet-i Aliyye</h2>
+      <p class="lead" data-i="devLead">Geschichte zum Anfassen: vom Osmanischen Reich bis zur Republik, auf Karten, in Dokumenten und in einem 3D-Museum.</p>
+      <p><a class="btn" href="https://pitcairns.github.io/Devlet-i-Aliyye/"><span data-i="visit">Website öffnen</span></a></p>
+      <p class="small" data-i="devNote">Auf Türkisch und Englisch, mit automatischer Übersetzung in fünf weitere Sprachen, auch Deutsch.</p>
+    </div>
+    <img src="assets/spiel/devlet-start.webp" width="1280" height="720" loading="lazy" alt="Startseite von Devlet-i Aliyye mit einem Reiter vor dem historischen Istanbul" data-alt="altDev1">
+    <div class="facts">
+      <div>
+        <h3 data-i="repWhat">Was drinsteckt</h3>
+        <p data-i="devWhat">Ein Zeitstrahl mit 215 Ereignissen von 1299 bis 1938, 36 Sultane, 49 Archivstücke, dazu Lernspiele und ein Kurs für die osmanische Schrift.</p>
+      </div>
+      <div>
+        <h3 data-i="devTech">Was technisch dahintersteckt</h3>
+        <p data-i="devTechText">Museum und 3D-Räume laufen mit three.js direkt im Browser. Eine Zeitmaschine zeigt für ein gewähltes Jahr Karte, Herrscher und Ereignisse in der Welt.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <img src="assets/spiel/devlet-museum.webp" width="1280" height="720" loading="lazy" alt="3D-Museum mit einem İznik-Krug in einer Vitrine" data-alt="altDev2">
+      <img src="assets/spiel/devlet-zeitmaschine.webp" width="1280" height="720" loading="lazy" alt="Zeitmaschine im Jahr 1453 mit einer Karte" data-alt="altDev3">
+    </div>
+  </div>
+</dialog>
+
+<dialog id="check" class="light" style="--c:#d5dcda" aria-labelledby="t-chk">
   <button class="close" type="button" data-close><span data-i="close">Container schließen</span></button>
   <div class="inside">
     <div class="say">
-      <h2 id="t-zom" tabindex="-1" autofocus data-i="zomTitle">3D-Zombie-Survival</h2>
-      <p class="lead" data-i="zomLead">Mein Abschlussprojekt im Bachelor. Konzept, Spiellogik und Steuerung in Unity und C#.</p>
+      <h2 id="t-chk" tabindex="-1" autofocus>Arbeitsplatz-Check</h2>
+      <p class="lead" data-i="chkLead">Ein Werkzeugkasten für den IT-Support unter Windows. Ein Scan zeigt, wie es einem Rechner geht.</p>
+      <p><a class="btn" href="https://github.com/Pitcairns/arbeitsplatz-check"><span data-i="chkGo">Auf GitHub ansehen</span></a></p>
+      <p class="small" data-i="chkNote">Version 5.0 als Desktop-App „Workstation Pro“, für Windows 10 und 11, auf Deutsch, Englisch und Türkisch.</p>
     </div>
     <ul class="parts">
-      <li><b data-i="z1">Pathfinding</b><span data-i="z1t">Gegner finden selbst ihren Weg zu dir.</span></li>
-      <li><b data-i="z2">Waffen</b><span data-i="z2t">Waffensysteme, mit denen du dich wehrst.</span></li>
-      <li><b data-i="z3">Spawner</b><span data-i="z3t">Neue Gegner erscheinen nach dem Zufallsprinzip.</span></li>
-      <li><b data-i="z4">Gesundheit</b><span data-i="z4t">Ein Gesundheitssystem entscheidet, wie lange du durchhältst.</span></li>
-      <li><b data-i="z5">Steuerung</b><span data-i="z5t">So bewegst du deine Figur durch die 3D-Welt.</span></li>
+      <li><b data-i="c1">Prüfen</b><span data-i="c1t">Hardware, Software, Sicherheitseinstellungen und Netzwerk in einem Durchgang.</span></li>
+      <li><b data-i="c2">Reparieren</b><span data-i="c2t">Aufträge, Kosten und Garantie erfassen, Serviceformular und QR-Etikett drucken.</span></li>
+      <li><b data-i="c3">Einrichten</b><span data-i="c3t">Profile für neue Arbeitsplätze, Programme kommen über WinGet.</span></li>
+      <li><b data-i="c4">Sichern</b><span data-i="c4t">Dateien kopieren und per SHA-256 prüfen, ob alles angekommen ist.</span></li>
+      <li><b data-i="c5">Übergeben</b><span data-i="c5t">Letzter Scan und Übergabeprotokoll zum Ausdrucken.</span></li>
     </ul>
-    <p class="small" data-i="video">Ein Gameplay-Video kommt hier noch rein.</p>
   </div>
 </dialog>
 

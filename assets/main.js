@@ -74,20 +74,14 @@ function close(d) {
   history.replaceState(null, '', location.pathname + location.search);
 }
 function pick(id) {
-  const tag = $(`[data-tag=${id}]`);
-  tag.dataset.open ? open(id, true) : sea(tag);
-}
-function sea(tag) {
-  const on = tag.getAttribute('aria-expanded') !== 'true';
-  $$('[data-sea]').forEach(b => b.setAttribute('aria-expanded', b === tag && on));
+  open(id, true);
 }
 for (const b of $$('[data-open]')) {
   // keyboard users get the page at once, without the crane
   b.onclick = e => open(b.dataset.open, 'tag' in b.dataset && e.detail > 0);
   if (b.dataset.tag) { b.onpointerenter = b.onfocus = () => harbour?.hover(b.dataset.tag); b.onpointerleave = b.onblur = () => harbour?.hover(null); }
 }
-$$('[data-sea]').forEach(b => { b.onclick = () => sea(b); });
-addEventListener('keydown', e => { if (e.key === 'Escape') { harbour?.opening && harbour.skip(); $$('[data-sea]').forEach(b => b.setAttribute('aria-expanded', false)); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { harbour?.opening && harbour.skip(); } });
 for (const d of $$('dialog')) {
   d.addEventListener('cancel', e => { e.preventDefault(); close(d); });
   d.querySelector('[data-close]').onclick = () => close(d);
