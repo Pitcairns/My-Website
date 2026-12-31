@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Efe Mert Kocak, Werkstudent IT in Duisburg</title>
-<meta name="claude:search" content="Portfolio website of Efe Mert Kocak, a master's student in Duisburg looking for a working student job in IT. A 3D harbour at dusk: pick a container and the crane lifts and opens it to show a project, including a working k-nearest-neighbours demo. German and English.">
+<meta name="claude:search" content="Portfolio website of Efe Mert Kocak, a master's student in Duisburg looking for a working student job in IT. A 3D voyage: scrolling leads from a harbour at dusk past Mersin, Krakow and Duisburg to the harbour in the morning. Pick a container and the crane opens it to show a project, including a working k-nearest-neighbours demo. German and English.">
 <meta name="description" content="Efe Mert Kocak studiert Intelligent Networked Systems in Duisburg und sucht eine Werkstudentenstelle in der IT. Seine Projekte stehen im Hafen bereit.">
 <link rel="canonical" href="https://pitcairns.github.io/My-Website/">
 <meta property="og:type" content="website">
@@ -16,13 +16,14 @@
 <meta name="theme-color" content="#0b2733">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b2733'/%3E%3Cpath d='M4 8h24M9 8v18M23 8v18M16 8v7' stroke='%23ffc61a' stroke-width='3' fill='none'/%3E%3Cpath d='M12 15h8v6h-8z' fill='%23d0402c'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/sofia-sans-xc.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#fracht" data-i="skip">Direkt zu den Projekten</a>
 
 <header class="bar">
   <nav aria-label="Seite">
+    <a href="#hafen" class="top" data-i="navTop">Hafen</a>
     <a href="#fracht" data-i="navWork">Projekte</a>
     <a href="#route" data-i="navRoute">Lebenslauf</a>
     <a href="#kontakt" data-i="navContact">Kontakt</a>
@@ -34,14 +35,15 @@
 </header>
 
 <main>
-<section class="hero" id="hafen" aria-labelledby="name">
-  <div class="sky" aria-hidden="true"></div>
+<section class="hero" id="hafen" aria-labelledby="name" data-stop>
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <h1 id="name">Efe Mert Kocak</h1>
   <picture class="still" aria-hidden="true">
-    <source media="(max-width:799px)" srcset="assets/hafen-hoch.webp">
-    <img src="assets/hafen.webp" alt="" fetchpriority="high">
+    <source media="(max-width:799px)" srcset="assets/hafen-hoch.webp?v=3">
+    <img src="assets/hafen.webp?v=3" alt="" fetchpriority="high">
   </picture>
   <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"><i></i><i></i></div>
   <div class="tags" id="tags">
     <button type="button" data-tag="republic" data-open="republic" class="hot" data-i="tagPlay">Spielen</button>
     <button type="button" data-tag="knn" data-open="knn" data-i="tagKnn">Ausprobieren</button>
@@ -59,26 +61,30 @@
 </section>
 
 <section class="fracht" id="fracht" aria-labelledby="h-fracht">
-  <div class="wrap">
+  <div class="wrap" data-stop>
     <h2 id="h-fracht" data-i="workTitle">Vier Container, in jedem steckt ein Projekt</h2>
   </div>
   <ul class="load">
-    <li style="--c:#1b5f97"><button type="button" data-open="republic">
+    <li data-stop style="--c:#1b5f97"><button type="button" data-open="republic">
       <strong>Political Republic</strong>
       <span data-i="repShort">Ein Politik-Strategiespiel auf einer 3D-Karte der Türkei. Läuft direkt im Browser, auch auf Deutsch.</span>
-      <em>JavaScript, three.js</em></button></li>
-    <li style="--c:#b93625"><button type="button" data-open="knn">
+      <em>JavaScript, three.js</em>
+      <span class="btn go"><span data-i="tagOpen">Öffnen</span></span></button></li>
+    <li class="r" data-stop style="--c:#b93625"><button type="button" data-open="knn">
       <strong data-i="knnTitle">Brustkrebs-Klassifizierung</strong>
       <span data-i="knnShort">Ein KNN-Modell, das Tumorbefunde als gutartig oder bösartig einordnet. 99,41&nbsp;% Genauigkeit.</span>
-      <em>Python, Scikit-learn</em></button></li>
-    <li style="--c:#116b69"><button type="button" data-open="devlet">
+      <em>Python, Scikit-learn</em>
+      <span class="btn go"><span data-i="tagOpen">Öffnen</span></span></button></li>
+    <li data-stop style="--c:#116b69"><button type="button" data-open="devlet">
       <strong lang="tr">Devlet-i Aliyye</strong>
       <span data-i="devShort">Ein interaktiver Geschichtsatlas mit 3D-Museum, vom Osmanischen Reich bis zur Republik.</span>
-      <em>JavaScript, three.js</em></button></li>
-    <li style="--c:#d5dcda;--t:#0b2026"><button type="button" data-open="check">
+      <em>JavaScript, three.js</em>
+      <span class="btn go"><span data-i="tagOpen">Öffnen</span></span></button></li>
+    <li class="r" data-stop style="--c:#d5dcda;--t:#0b2026"><button type="button" data-open="check">
       <strong>Arbeitsplatz-Check</strong>
       <span data-i="chkShort">Ein Windows-Werkzeug für den IT-Support: PCs prüfen, Reparaturen erfassen, Geräte übergeben.</span>
-      <em>C#, PowerShell</em></button></li>
+      <em>C#, PowerShell</em>
+      <span class="btn go"><span data-i="tagOpen">Öffnen</span></span></button></li>
   </ul>
 </section>
 
@@ -86,39 +92,39 @@
   <div class="wrap">
     <h2 id="h-route" data-i="routeTitle">Von Mersin nach Duisburg, von Hafen zu Hafen</h2>
     <div class="ports">
-      <section>
+      <section data-stop><div class="plate">
         <h3>Mersin</h3>
         <dl>
           <dt>2017 – 2022</dt><dd><b data-i="bsc">B.Sc. Computer- und Softwaretechnik</b><span data-i="toros">Toros Universität</span></dd>
           <dt>2021</dt><dd><b data-i="itJob">Praktikum IT und Netzwerkadministration</b><span data-i="itText">Rund 30 Hard- und Softwareprobleme gelöst, 40 Rechner und Netzwerkkomponenten gewartet, Support für über 500 Studierende und Mitarbeitende.</span></dd>
           <dt>2022</dt><dd><b data-i="webJob">Praktikum Webentwicklung, Arnios</b><span data-i="webText">Webseiten mit Sails.js und AdminBro, Aufgaben in Frontend und Backend.</span></dd>
           <dt>2023 – 2025</dt><dd><b data-i="self">Selbststudium Spieleentwicklung</b><span data-i="selfText">Kleine eigene Spiele mit Unity und Unreal Engine.</span></dd>
-        </dl>
+        </dl></div>
       </section>
-      <section>
+      <section data-stop><div class="plate">
         <h3 data-i="krakow">Krakau</h3>
-        <dl><dt>2019 – 2020</dt><dd><b data-i="eras">Erasmus+ Semester Informatik</b><span>WSEI</span></dd></dl>
+        <dl><dt>2019 – 2020</dt><dd><b data-i="eras">Erasmus+ Semester Informatik</b><span>WSEI</span></dd></dl></div>
       </section>
-      <section class="now">
+      <section class="now" data-stop><div class="plate">
         <h3>Duisburg</h3>
         <dl>
           <dt>2025 – 2026</dt><dd><b data-i="b2">Deutsch-Intensivkurs B2</b><span data-i="b2Text">Zehn Monate bei Trivium, mit Kurszertifikat.</span></dd>
           <dt data-i="since">seit Oktober 2026</dt><dd><b>M.Sc. Intelligent Networked Systems</b><span data-i="ude">Universität Duisburg-Essen</span></dd>
-        </dl>
+        </dl></div>
       </section>
     </div>
-    <div class="kit">
+    <div class="kit" data-stop><div class="plate">
       <h3 data-i="kit">Was ich mitbringe</h3>
       <p><b data-i="k1">Programmieren</b>Python, C#, C++, JavaScript, HTML, CSS, SQL</p>
       <p><b data-i="k2">Werkzeuge</b><span data-i="k2t">Git, MySQL, Unity, Unreal Engine, Linux (Grundkenntnisse), Excel</span></p>
       <p><b data-i="k3">Betrieb</b><span data-i="k3t">Netzwerkadministration, Hardware einrichten, Anwendersupport</span></p>
       <p><b data-i="k4">Sprachen</b><span data-i="k4t">Türkisch (Muttersprache), Englisch C1, Deutsch B2</span></p>
-    </div>
+    </div></div>
   </div>
 </section>
 </main>
 
-<footer class="kontakt" id="kontakt">
+<footer class="kontakt" id="kontakt" data-stop>
   <div class="wrap">
     <h2 data-i="endTitle">Ist bei euch noch ein Liegeplatz frei?</h2>
     <p data-i="endText">Ich arbeite sorgfältig, lerne gern Neues und freue mich auf die Arbeit im Team. Schreib mir kurz, worum es geht.</p>
@@ -234,6 +240,6 @@
   </div>
 </dialog>
 
-<script type="module" src="assets/main.js"></script>
+<script type="module" src="assets/main.js?v=3"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // English texts. Keys match data-i in index.html; the German originals live there.
 export const EN = {
-  skip: 'Skip to the projects', navWork: 'Projects', navRoute: 'Background', navContact: 'Contact',
+  skip: 'Skip to the projects', navTop: 'Harbour', navWork: 'Projects', navRoute: 'Background', navContact: 'Contact',
   toList: 'List only', toHarbour: '3D harbour',
   lead: 'I study Intelligent Networked Systems in Duisburg and I am looking for a working student job in IT, up to 20 hours a week.',
   mail: 'Write to me', see: 'See the projects', start: 'Start the 3D harbour',

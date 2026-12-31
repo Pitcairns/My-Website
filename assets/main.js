@@ -1,5 +1,5 @@
 import { cases, accuracy } from './knn-data.js';
-import { EN } from './en.js';
+import { EN } from './en.js?v=3';
 
 const root = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion:reduce)'), phone = matchMedia('(max-width:799px)');
@@ -20,30 +20,55 @@ function setLang(l) {
   b.setAttribute('aria-label', l === 'de' ? 'EN, switch to English' : 'DE, auf Deutsch wechseln');
   $('#map').setAttribute('aria-label', say('mapLabel'));
   $('#view').dataset.i = view === 'list' ? 'toHarbour' : 'toList'; $('#view').innerHTML = say($('#view').dataset.i);
-  vote();
+  vote(); harbour?.lang(l);
 }
 $('#lang').onclick = () => setLang(lang === 'de' ? 'en' : 'de');
 
 /* ---- the 3D harbour loads after the text, and only where it makes sense */
-let opener = null, harbour = null, loading = null, onScreen = true;
+let opener = null, harbour = null, loading = null;
 const refocus = () => opener?.isConnected && opener.focus({ preventScroll: true });
-$('#scene').addEventListener('harbour-idle', () => setTimeout(refocus, 240));
+// the tag can only take the focus once it is visible again, which a slow computer shows late
+$('#scene').addEventListener('harbour-idle', () => [240, 700].forEach(ms => setTimeout(() => document.activeElement === document.body && !$('dialog[open]') && refocus(), ms)));
 const live = () => harbour && root.classList.contains('live');
-function awake() { if (!harbour) return; live() && onScreen && !document.hidden && !$('dialog[open]:not(.shut)') ? harbour.run() : harbour.pause(); }
+function awake() { if (!harbour) return; live() && !document.hidden && !$('dialog[open]:not(.shut)') ? harbour.run() : harbour.pause(); }
 async function start() {
-  loading ??= import('./harbor.js').then(m => m.createHarbour($('#scene'), $('#tags'), pick));
+  loading ??= import('./harbor.js?v=3').then(m => m.createHarbour($('#scene'), $('#tags'), pick));
   try { harbour = await loading; } catch (e) { root.classList.add('no3d'); $('#view').hidden = true; console.warn('3D is not available here:', e.message); return; }
   if (view === 'list') return;
-  root.classList.add('live'); harbour.size(); awake();
+  relayout(() => root.classList.add('live')); harbour.lang(lang); harbour.size(); sail(true); awake();
 }
+
+/* ---- the journey: the place on the page is the place on the way. Each [data-stop] is one stop in harbor.js */
+const stops = $$('[data-stop]'); let holds = [];
+function measure() {                             // for every stop, the scroll range in which it is being read
+  const h = innerHeight, max = root.scrollHeight - h, y = scrollY;
+  holds = stops.map(el => { const b = el.getBoundingClientRect(), top = b.top + y, mid = top + b.height / 2 - h / 2; return (b.height > h + 1 ? [top, top + b.height - h] : [mid, mid]).map(n => Math.min(max, Math.max(0, n))); });
+}
+function sail(now) {
+  if (!live()) return;
+  const y = scrollY; let i = holds.findLastIndex(([a]) => y >= a - 1); if (i < 0) i = 0;
+  const a = holds[i][1], b = holds[i + 1]?.[0] ?? a, f = b > a ? Math.min(1, Math.max(0, ((y - a) / (b - a) - .1) / .8)) : 0, s = Math.min(stops.length - 1, i + f);
+  harbour.go(s, now === true || still.matches);
+  root.classList.toggle('away', s > .12); root.classList.toggle('morning', s > stops.length - 1.4);
+  const near = Math.round(s), side = i => stops[i]?.closest('.load,.fracht') ? stops[i].matches('.r') ? [0, 1] : [1, 0] : [0, 0], A = side(i), B = side(i + 1);
+  [0, 1].forEach(j => root.style.setProperty('--shade' + j, (A[j] * Math.max(0, 1 - f * (B[0] + B[1] ? 1 : 2.4)) + B[j] * f).toFixed(3)));
+  const at = stops[near].closest('[id]').id; for (const l of $$('.bar nav a')) l.hash === '#' + at ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current');
+}
+function relayout(change) {                      // the page gets longer or shorter: keep the reader at the same spot
+  const h = innerHeight / 2, el = stops.findLast(e => e.getBoundingClientRect().top <= h) || stops[0], b = el.getBoundingClientRect(), k = (h - b.top) / b.height, first = scrollY < 4;
+  change(); const n = el.getBoundingClientRect();
+  if (!first) scrollTo({ top: scrollY + n.top + n.height * k - h, behavior: 'instant' });
+  measure();
+}
+addEventListener('scroll', sail, { passive: true });
+new ResizeObserver(() => { measure(); sail(); }).observe(document.body);
 function setView(v) {
   view = v; root.dataset.view = v; store.set('view', v);
   $('#view').dataset.i = v === 'list' ? 'toHarbour' : 'toList'; $('#view').innerHTML = say($('#view').dataset.i);
-  if (v === 'list') { root.classList.remove('live'); awake(); } else start();
+  if (v === 'list') { relayout(() => root.classList.remove('live', 'away', 'morning')); awake(); } else start();
 }
 $('#view').onclick = () => setView(view === 'list' ? 'hafen' : 'list');
 $('#start').onclick = start;
-new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; awake(); }).observe($('.hero'));
 document.addEventListener('visibilitychange', awake);
 new ResizeObserver(() => live() && harbour.size()).observe($('#scene'));
 
@@ -59,10 +84,9 @@ function show(id, door) {
   if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
 }
 function open(id, fromHarbour) {
-  opener = fromHarbour ? $(`[data-tag=${id}]`) : document.activeElement;
-  if (fromHarbour && live() && !still.matches) {
+  opener = $(root.classList.contains('away') ? `.load [data-open=${id}]` : fromHarbour ? `[data-tag=${id}]` : ':focus');
+  if (fromHarbour && live() && !still.matches && harbour.can(id)) {
     if (harbour.opening) return harbour.skip();
-    scrollTo({ top: 0 });
     harbour.open(id, door => show(id, door));
   } else show(id);
 }
@@ -73,12 +97,13 @@ function close(d) {
   setTimeout(() => { d.close(); d.classList.remove('shut'); refocus(); awake(); }, still.matches ? 0 : 260);
   history.replaceState(null, '', location.pathname + location.search);
 }
-function pick(id) {
-  open(id, true);
+function pick(id) {                              // a container in the scene was clicked
+  if (id === 'mail') return $('.mail').click();
+  if (harbour.can(id)) open(id, true); else $(`.load [data-open=${id}]`).closest('li').scrollIntoView({ block: 'center' });
 }
 for (const b of $$('[data-open]')) {
   // keyboard users get the page at once, without the crane
-  b.onclick = e => open(b.dataset.open, 'tag' in b.dataset && e.detail > 0);
+  b.onclick = e => open(b.dataset.open, e.detail > 0);
   if (b.dataset.tag) { b.onpointerenter = b.onfocus = () => harbour?.hover(b.dataset.tag); b.onpointerleave = b.onblur = () => harbour?.hover(null); }
 }
 addEventListener('keydown', e => { if (e.key === 'Escape') { harbour?.opening && harbour.skip(); } });
