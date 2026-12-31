@@ -1,5 +1,5 @@
 import { cases, accuracy } from './knn-data.js';
-import { EN } from './en.js?v=4';
+import { EN } from './en.js?v=5';
 
 const root = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion:reduce)'), phone = matchMedia('(max-width:799px)');
@@ -16,6 +16,7 @@ function setLang(l) {
   lang = l; root.lang = l; store.set('lang', l);
   for (const el of $$('[data-i]')) el.innerHTML = say(el.dataset.i);
   for (const el of $$('[data-alt]')) el.alt = say(el.dataset.alt);
+  for (const a of $$('[data-cv]')) a.href = `assets/Efe-Mert-Kocak-${l === 'de' ? 'Lebenslauf' : 'CV'}.pdf`;
   const b = $('#lang'); b.textContent = l === 'de' ? 'EN' : 'DE'; b.lang = l === 'de' ? 'en' : 'de';
   b.setAttribute('aria-label', l === 'de' ? 'EN, switch to English' : 'DE, auf Deutsch wechseln');
   $('#map').setAttribute('aria-label', say('mapLabel'));
@@ -84,7 +85,7 @@ function show(id, door) {
   if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
 }
 function open(id, fromHarbour) {
-  opener = $(root.classList.contains('away') ? `.load [data-open=${id}]` : fromHarbour ? `[data-tag=${id}]` : ':focus');
+  opener = $(root.classList.contains('away') ? `.load [data-open=${id}]` : fromHarbour ? `[data-tag=${id}]` : ':focus') || document.activeElement;
   if (fromHarbour && live() && !still.matches && harbour.can(id)) {
     if (harbour.opening) return harbour.skip();
     harbour.open(id, door => show(id, door));

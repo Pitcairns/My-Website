@@ -16,6 +16,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 ::selection{background:var(--crane);color:var(--dark)}
 .wrap{width:min(1240px,100% - 2*clamp(20px,3vw,56px));margin-inline:auto}
 .small{font-size:14px}
+.link{background:none;border:0;padding:12px 0;margin-left:16px;text-decoration:underline;text-underline-offset:3px}
 .skip{position:fixed;left:16px;top:-80px;z-index:20;background:var(--crane);color:var(--dark);padding:12px 18px;font-weight:700}
 .skip:focus{top:12px}
 
@@ -36,7 +37,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .live #scene{opacity:1}.live .still{opacity:0}
 .intro{position:absolute;left:clamp(20px,3vw,56px);bottom:28px;width:min(430px,100% - 40px)}
 .lead{font-size:20px;line-height:1.4;font-weight:500;text-wrap:pretty}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.cta{width:max-content;max-width:calc(100vw - 40px);display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 
 /* buttons are crates: the plate stays, the crate lifts */
 .btn{position:relative;display:inline-block;background:#8a6500;border:0;padding:0;text-decoration:none;font-weight:700;color:var(--dark)}
@@ -101,11 +102,11 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .live .ports>section:nth-child(even),.live .kit{justify-content:end}
 .live .now .plate{border-color:#d0402c}
 .live .kit{margin-top:60svh}.live .kit .plate{display:grid;gap:14px;width:min(470px,100%);border-color:var(--crane)}
-.live .kontakt{margin-top:60svh;color:var(--dark)}
+.live .kontakt{overflow:clip;margin-top:60svh;color:var(--dark)}
 .live .kontakt .wrap{height:100svh;min-height:560px;width:auto;margin-inline:clamp(20px,3vw,56px);padding:76px 0 18px;display:grid;grid-template-rows:auto auto 1fr auto}
 .live .kontakt h2{font-size:clamp(46px,min(8vw,15svh),140px);max-width:9em}
 .live .kontakt p{margin-top:14px;max-width:50em}.live .kontakt p:not([class]){font-size:18px}
-.live .kontakt .mailrow{max-width:none;align-self:end;margin:0 calc(-1*clamp(20px,3vw,56px)) -58px;padding:22px clamp(20px,3vw,56px) 62px;background:linear-gradient(#0a222c00,#0a222cf2 34%);color:#fff}
+.live .kontakt .mailrow{max-width:none;align-self:end;margin:0 calc(-1*clamp(20px,3vw,56px)) -120px;padding:22px clamp(20px,3vw,56px) 124px;background:linear-gradient(#0a222c00,#0a222cf2 34%);color:#fff}
 .live .kontakt .small{margin:0;color:#fff;position:relative}
 .live .kontakt :focus-visible{outline-color:var(--crane)}
 
@@ -196,7 +197,7 @@ dialog.light{color:var(--dark)}.light .parts li{border-color:#0b202640}.light :f
 .intro{position:relative;left:auto;bottom:auto;margin:92vw 20px 0;width:auto}.intro::before{content:none}
 /* small scene: the containers are the targets, their tags would cover the names */
 .tags button:not(.hot):not(:focus-visible){opacity:0;pointer-events:none}
-.start{display:inline-block}.live .start,.no3d .start{display:none}
+.start{display:inline-block}.link{display:block;margin-left:0}.live .start,.no3d .start{display:none}
 .bar{padding-inline:16px}.bar a,.bar button{padding:0 8px;background-position:8px 78%}#view{display:none}
 .load>li>*{grid-template-columns:minmax(0,1fr);align-content:center;gap:12px;padding-block:28px}
 .ports,.inside,.facts,.shots{grid-template-columns:minmax(0,1fr)}.ports{gap:44px}

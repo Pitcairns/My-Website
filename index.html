@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#0b2733">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b2733'/%3E%3Cpath d='M4 8h24M9 8v18M23 8v18M16 8v7' stroke='%23ffc61a' stroke-width='3' fill='none'/%3E%3Cpath d='M12 15h8v6h-8z' fill='%23d0402c'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/sofia-sans-xc.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#fracht" data-i="skip">Direkt zu den Projekten</a>
@@ -55,6 +55,7 @@
     <p class="cta">
       <a class="btn" href="mailto:efemertk789@gmail.com"><span data-i="mail">Schreib mir</span></a>
       <a class="btn quiet" href="#fracht"><span data-i="see">Projekte ansehen</span></a>
+      <a class="btn quiet" data-cv href="assets/Efe-Mert-Kocak-Lebenslauf.pdf"><span data-i="cv">Lebenslauf (PDF)</span></a>
       <button class="btn quiet start" id="start" type="button"><span data-i="start">Hafen in 3D starten</span></button>
     </p>
   </div>
@@ -95,7 +96,7 @@
       <section data-stop><div class="plate">
         <h3>Mersin</h3>
         <dl>
-          <dt>2017 – 2022</dt><dd><b data-i="bsc">B.Sc. Computer- und Softwaretechnik</b><span data-i="toros">Toros Universität</span></dd>
+          <dt>2017 – 2022</dt><dd><b data-i="bsc">B.Sc. Computer- und Softwaretechnik</b><span data-i="toros">Toros Universität. Abschlussprojekt: ein 3D-Zombie-Survival-Spiel mit Unity und C#.</span></dd>
           <dt>2021</dt><dd><b data-i="itJob">Praktikum IT und Netzwerkadministration</b><span data-i="itText">Rund 30 Hard- und Softwareprobleme gelöst, 40 Rechner und Netzwerkkomponenten gewartet, Support für über 500 Studierende und Mitarbeitende.</span></dd>
           <dt>2022</dt><dd><b data-i="webJob">Praktikum Webentwicklung, Arnios</b><span data-i="webText">Webseiten mit Sails.js und AdminBro, Aufgaben in Frontend und Backend.</span></dd>
           <dt>2023 – 2025</dt><dd><b data-i="self">Selbststudium Spieleentwicklung</b><span data-i="selfText">Kleine eigene Spiele mit Unity und Unreal Engine.</span></dd>
@@ -130,8 +131,10 @@
     <p data-i="endText">Ich arbeite sorgfältig, lerne gern Neues und freue mich auf die Arbeit im Team. Schreib mir kurz, worum es geht.</p>
     <p class="mailrow"><a class="mail" href="mailto:efemertk789@gmail.com">efemertk789@gmail.com</a>
     <button class="btn dark" id="copy" type="button"><span data-i="copy">Adresse kopieren</span></button>
+    <a class="btn dark" data-cv href="assets/Efe-Mert-Kocak-Lebenslauf.pdf"><span data-i="cv">Lebenslauf (PDF)</span></a>
+    <a class="btn dark" href="https://www.linkedin.com/in/efemertkocak/"><span>LinkedIn</span></a>
     <a class="btn dark" href="https://github.com/Pitcairns"><span>GitHub</span></a></p>
-    <p class="small">© 2026 Efe Mert Kocak, Duisburg</p>
+    <p class="small">© 2026 Efe Mert Kocak, Duisburg <button class="link" type="button" data-open="seite" data-i="madeLink">Wie diese Seite entstanden ist</button></p>
   </div>
 </footer>
 
@@ -241,6 +244,23 @@
   </div>
 </dialog>
 
-<script type="module" src="assets/main.js?v=4"></script>
+<dialog id="seite" style="--c:#28596a" aria-labelledby="t-seite">
+  <button class="close" type="button" data-close><span data-i="close">Container schließen</span></button>
+  <div class="inside">
+    <div class="say">
+      <h2 id="t-seite" tabindex="-1" autofocus data-i="madeLink">Wie diese Seite entstanden ist</h2>
+      <p class="lead" data-i="madeLead">Eine 3D-Reise direkt im Browser, ohne Framework und ohne Baukasten.</p>
+      <p><a class="btn" href="https://github.com/Pitcairns/My-Website/tree/gh-pages"><span data-i="madeGo">Quellcode auf GitHub</span></a></p>
+    </div>
+    <ul class="parts">
+      <li><b data-i="m1">Arbeitsteilung</b><span data-i="m1t">Ideen, Auswahl und Entscheidungen kommen von mir. Code, Texte und 3D-Modelle sind mit Claude (Anthropic) entstanden.</span></li>
+      <li><b data-i="m2">3D</b><span data-i="m2t">Die Szene läuft mit three.js. Kran, Container, Schiff und die drei Städte baut ein Python-Skript in Blender, zusammen 2 MB.</span></li>
+      <li><b data-i="m3">Tempo</b><span data-i="m3t">Ist die Grafikkarte zu langsam, sinkt die Auflösung von selbst. Auf dem Handy startet 3D erst auf Knopfdruck.</span></li>
+      <li><b data-i="m4">Zugang</b><span data-i="m4t">Alle Inhalte gibt es auch als Liste ohne 3D, auf Deutsch und Englisch und mit der Tastatur bedienbar. Die Seite nutzt kein Tracking.</span></li>
+    </ul>
+  </div>
+</dialog>
+
+<script type="module" src="assets/main.js?v=5"></script>
 </body>
 </html>
