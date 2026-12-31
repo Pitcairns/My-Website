@@ -72,7 +72,7 @@
       <span class="btn go"><span data-i="tagOpen">Öffnen</span></span></button></li>
     <li class="r" data-stop style="--c:#b93625"><button type="button" data-open="knn">
       <strong data-i="knnTitle">Brustkrebs-Klassifizierung</strong>
-      <span data-i="knnShort">Ein KNN-Modell, das Tumorbefunde als gutartig oder bösartig einordnet. 99,41&nbsp;% Genauigkeit.</span>
+      <span data-i="knnShort">Ein KNN-Modell, das Tumorbefunde als gutartig oder bösartig einordnet. 95,9&nbsp;% Genauigkeit.</span>
       <em>Python, Scikit-learn</em>
       <span class="btn go"><span data-i="tagOpen">Öffnen</span></span></button></li>
     <li data-stop style="--c:#116b69"><button type="button" data-open="devlet">
@@ -142,7 +142,8 @@
       <h2 id="t-knn" tabindex="-1" autofocus data-i="knnTitle">Brustkrebs-Klassifizierung</h2>
       <p class="lead" data-i="knnLead">Gutartig oder bösartig? Das Modell sucht die ähnlichsten bekannten Fälle und lässt sie abstimmen.</p>
       <p data-i="knnHow">Tippe in die Karte oder zieh den Punkt, um einen neuen Fall zu setzen. Jedes Zeichen ist ein echter Befund aus dem Wisconsin-Datensatz.</p>
-      <p class="big"><b data-i="acc">99,41&nbsp;%</b><span data-i="accText">Genauigkeit im Testlauf mit NCA, 170 von 171 Fällen</span></p>
+      <p class="big"><b data-i="acc">95,9&nbsp;%</b><span data-i="accText">der Testfälle richtig eingeordnet, 164 von 171</span></p>
+      <p class="small" data-i="accNote">Mit NCA zeigt mein Skript 99,41&nbsp;%. Dort hat NCA aber auch die Testdaten gesehen. Sauber getrennt sind es 93,6&nbsp;%, deshalb zählt hier KNN mit allen Merkmalen.</p>
     </div>
     <figure class="lab">
       <canvas id="map" tabindex="0" role="application" aria-label="Karte mit 569 Befunden. Mit den Pfeiltasten verschiebst du den neuen Fall." data-l="mapLabel"></canvas>
@@ -156,7 +157,7 @@
     <div class="facts">
       <div>
         <h3 data-i="howBuilt">So habe ich es gebaut</h3>
-        <p data-i="built">Ausreißer entfernen, Merkmale skalieren, KNN mit zehnfacher Kreuzvalidierung abstimmen, dann PCA und NCA vergleichen. Das beste Ergebnis kam mit NCA. Mit Scikit-learn, Pandas, NumPy, Matplotlib und Seaborn.</p>
+        <p data-i="built">Ausreißer entfernen, Merkmale skalieren, KNN mit zehnfacher Kreuzvalidierung abstimmen, dann mit PCA und NCA vergleichen. Am besten schneidet KNN mit allen Merkmalen ab. Mit Scikit-learn, Pandas, NumPy, Matplotlib und Seaborn.</p>
       </div>
       <div>
         <h3 data-i="demoTitle">Was die Karte vereinfacht</h3>
@@ -240,6 +241,6 @@
   </div>
 </dialog>
 
-<script type="module" src="assets/main.js?v=3"></script>
+<script type="module" src="assets/main.js?v=4"></script>
 </body>
 </html>

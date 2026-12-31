@@ -1,5 +1,5 @@
 import { cases, accuracy } from './knn-data.js';
-import { EN } from './en.js?v=3';
+import { EN } from './en.js?v=4';
 
 const root = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion:reduce)'), phone = matchMedia('(max-width:799px)');
